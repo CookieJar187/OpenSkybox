@@ -64,6 +64,8 @@ target_include_directories(program PRIVATE
     src/ui/screens
     src/ui/screens/editor_elements
 
+    # Dependencies
+    dependencies/GLSL-Include/src
     ${Stb_INCLUDE_DIR}
 )
 

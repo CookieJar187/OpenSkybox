@@ -7,6 +7,7 @@
 
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
+#include <glsl_include.hpp>
 
 #include "shader_loader.hpp"
 
@@ -42,6 +43,7 @@ unsigned int make_shader(const std::string& vertex_filepath, const std::string& 
 
 unsigned int make_module(const std::string& filepath, unsigned int module_type) {
 
+    /*
     std::ifstream file;
     std::stringstream bufferedLines;
     std::string line;
@@ -50,13 +52,22 @@ unsigned int make_module(const std::string& filepath, unsigned int module_type) 
     while (std::getline(file, line)) {
         bufferedLines << line << "\n";
     }
+
     std::string shaderSource = bufferedLines.str();
     const char* shaderSrc = shaderSource.c_str();
     bufferedLines.str("");
     file.close();
+    */
+
+    glsl_include::ShaderLoader shaderLoader("//#include");
+
+    std::string shaderSource =
+        shaderLoader.load_shader(filepath);
+
+    const char* shaderCode = shaderSource.c_str();
 
     unsigned int shaderModule = glCreateShader(module_type);
-    glShaderSource(shaderModule, 1, &shaderSrc, NULL);
+    glShaderSource(shaderModule, 1, &shaderCode, NULL);
     glCompileShader(shaderModule);
 
     int success;

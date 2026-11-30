@@ -18,7 +18,8 @@ OpenSkybox is currently in an early stage of development and has not undergone c
 - GLFW
 - Dear ImGui
 - Stb
-- nativefiledialog-extended (manually added because `vcpkg` had some issues downloading it)
+- nativefiledialog-extended
+- soyszala/GLSL-Include
 
 ## License
 

@@ -122,6 +122,12 @@ void ConfigApplier::applySky()
         config->sky.sunSize
     );
 
+    // Clouds
+    glUniform1i(
+        glGetUniformLocation(shaderProgram, "cloudsEnabled"),
+        config->sky.cloudsEnabled
+    );
+
     // Unmark dirty
     config->sky.dirty = false;
 }
