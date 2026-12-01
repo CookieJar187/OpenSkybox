@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include <array>
+#include <vector>
 
 class Config
 {
@@ -74,9 +75,17 @@ private:
         float sunSize = 1.0f;
 
         // Clouds
+        struct CloudLayer
+        {
+            float altitude = 1000.0f;
+            float scale = 0.1f;
+            float opacity = 1.0f;
+            bool enabled = true;
+        };
+
         bool cloudsEnabled = true;
-        float cloudCoverage = 0.5f;
-        float cloudDensity = 0.7f;
+
+        std::vector<CloudLayer> cloudLayers = {};
 
     } sky;
 

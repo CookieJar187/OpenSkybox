@@ -1,5 +1,7 @@
 #version 330 core
 
+#define MAX_CLOUD_LAYERS 16
+
 //#include "includes/noise/utils.glsl"
 //#include "includes/noise/value_noise.glsl"
 //#include "includes/noise/perlin_noise.glsl"
@@ -14,6 +16,7 @@ uniform float uCameraFov;
 uniform bool exportMode;
 uniform int exportFace;
 
+// Atmosphere
 uniform int atmosphereMode;
 
 uniform vec3 solidColor;
@@ -21,16 +24,16 @@ uniform vec3 zenithColor;
 uniform vec3 horizonColor;
 uniform vec3 nadirColor;
 
-// Two-color gradient
 uniform float transitionPosition;
 uniform float transitionWidth;
 
-// Three-color gradient
 uniform float upperTransitionPosition;
 uniform float upperTransitionWidth;
 uniform float lowerTransitionPosition;
 uniform float lowerTransitionWidth;
 
+
+// Sun
 uniform bool sunEnabled;
 uniform vec3 sunColor;
 uniform float sunAzimuth;
@@ -39,12 +42,23 @@ uniform float sunIntensity;
 uniform float sunGlare;
 uniform float sunSize;
 
-uniform bool cloudsEnabled;
+// Clouds
+struct CloudLayer
+{
+    float altitude;
+    float scale;
+    float opacity;
+    bool enabled;
+};
 
+uniform bool cloudsEnabled;
+uniform int uCloudLayerCount;
+uniform CloudLayer uCloudLayers[MAX_CLOUD_LAYERS];
+
+//
 vec3 getCubemapDirection(vec2 uv, int face)
 {
     // uv ranges from -1 to +1 on both axes.
-
     if (face == 0) return normalize(vec3( 1.0, uv.y, -uv.x)); // +X
     if (face == 1) return normalize(vec3(-1.0, uv.y,  uv.x)); // -X
     if (face == 2) return normalize(vec3( uv.x,  1.0,  uv.y)); // +Y
@@ -67,7 +81,7 @@ void main()
         vec2 uv = (gl_FragCoord.xy / uResolution) * 2.0 - 1.0;
         direction = getCubemapDirection(uv, exportFace);
     }
-    else // Camera mode
+    else // Editor(camera) mode
     {
         vec2 uv = (gl_FragCoord.xy / uResolution) * 2.0 - 1.0;
 

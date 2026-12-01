@@ -127,6 +127,32 @@ void ConfigApplier::applySky()
         glGetUniformLocation(shaderProgram, "cloudsEnabled"),
         config->sky.cloudsEnabled
     );
+    glUniform1i(
+        glGetUniformLocation(shaderProgram, "uCloudLayerCount"),
+        config->sky.cloudLayers.size()
+    );
+
+    for (std::size_t i = 0; i < config->sky.cloudLayers.size(); i++)
+    {
+        const auto& cloud = config->sky.cloudLayers[i];
+
+        glUniform1f(
+            glGetUniformLocation(shaderProgram, ("uCloudLayers[" + std::to_string(i) + "].altitude").c_str()),
+            cloud.altitude
+        );
+        glUniform1f(
+            glGetUniformLocation(shaderProgram, ("uCloudLayers[" + std::to_string(i) + "].scale").c_str()),
+            cloud.scale
+        );
+        glUniform1f(
+            glGetUniformLocation(shaderProgram, ("uCloudLayers[" + std::to_string(i) + "].opacity").c_str()),
+            cloud.opacity
+        );
+        glUniform1i(
+            glGetUniformLocation(shaderProgram, ("uCloudLayers[" + std::to_string(i) + "].enabled").c_str()),
+            cloud.enabled
+        );
+    }
 
     // Unmark dirty
     config->sky.dirty = false;
