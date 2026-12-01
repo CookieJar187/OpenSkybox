@@ -38,35 +38,5 @@ vec3 getSkyColor(const vec3 direction)
         color = mix(lowerColor, zenithColor, upperBlend);
     }
 
-    // sun
-    if (sunEnabled)
-    {
-        vec3 sunDirection = getSunDirection(sunAzimuth, sunElevation);
-
-        float cosAngle = dot(direction, sunDirection);
-
-        // Sun radius in radians
-        float radius = radians(sunSize);
-
-        float disk = smoothstep(
-            cos(radius + radians(0.1)),
-            cos(radius),
-            cosAngle
-        );
-
-        color += sunColor * disk * sunIntensity;
-
-        // Sun glare
-        float glareRadius = radius * 5.0;
-
-        float glow = 1.0 - smoothstep(
-            radius,
-            glareRadius,
-            acos(clamp(cosAngle, -1.0, 1.0))
-        );
-
-        color += sunColor * glow * sunIntensity * sunGlare;
-    }
-
     return color;
 }

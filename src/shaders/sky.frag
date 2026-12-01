@@ -1,7 +1,9 @@
 #version 330 core
 
-//#include "includes/noise.glsl"
-//#include "includes/clouds.glsl"
+//#include "includes/noise/utils.glsl"
+//#include "includes/noise/value_noise.glsl"
+//#include "includes/noise/perlin_noise.glsl"
+//#include "includes/noise/voronoi_noise.glsl"
 
 out vec4 FragColor;
 
@@ -52,16 +54,9 @@ vec3 getCubemapDirection(vec2 uv, int face)
     return normalize(vec3(-uv.x, uv.y, -1.0)); // -Z
 }
 
-vec3 getSunDirection(float azimuth, float elevation)
-{
-    return normalize(vec3(
-        cos(elevation) * sin(azimuth),
-        sin(elevation),
-        -cos(elevation) * cos(azimuth)
-    ));
-}
-
 //#include "includes/sky_color.glsl"
+//#include "includes/sun.glsl"
+//#include "includes/clouds.glsl"
 
 void main()
 {
@@ -86,14 +81,12 @@ void main()
 
         direction = normalize(vec3(uv.x, uv.y, -distance));
 
-        // pitch
         mat3 pitchRotation = mat3(
             1.0, 0.0, 0.0,
             0.0, cos(pitch), -sin(pitch),
             0.0, sin(pitch), cos(pitch)
         );
 
-        // yaw
         mat3 yawRotation = mat3(
             cos(yaw), 0.0, sin(yaw),
             0.0, 1.0, 0.0,
@@ -105,6 +98,8 @@ void main()
 
     vec3 color = getSkyColor(direction);
 
+    if (sunEnabled)
+        color = getSun(color, direction);
     if (cloudsEnabled)
         color = getClouds(color, direction);
 
