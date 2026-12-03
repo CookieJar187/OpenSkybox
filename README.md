@@ -13,6 +13,7 @@ OpenSkybox is designed to make creating custom skies fast and intuitive.
 ### Showcase
 
 <img width="600" alt="software-showcase-1" src="https://github.com/user-attachments/assets/812360d3-d63b-4092-8bcc-1bb0ba57ce71" />
+<img width="600" alt="software-showcase-2" src="https://github.com/user-attachments/assets/ec9346c7-c222-478f-8a1c-b0c207cf0d00" />
 
 ## Development Status
 
