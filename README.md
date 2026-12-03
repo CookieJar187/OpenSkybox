@@ -1,16 +1,38 @@
 # OpenSkybox
 
-<img src="src/assets/icon.png" alt="OpenSkybox Icon" width="100">
+<img width="128" height="128" alt="Icon" src="https://github.com/user-attachments/assets/59dc4557-a68d-4e1e-a06a-bc415c398390" />
 
-OpenSkybox is a free, open-source skybox editor meant to provide a simple and intuitive way to create customizable skies for video games, animations, and other 3D media/applications.
+OpenSkybox is a free, open-source tool for creating customizable pre-baked skies for video games, 3D applications, animations, and other projects.
 
-### Development Status
+- design your sky using a wide array of configurable parameters
+- preview the results in real time
+- bake it into a ready-to-use skybox
 
-⚠️ **WARNING: Software Under Development.**
+OpenSkybox is designed to make creating custom skies fast and intuitive.
 
-OpenSkybox is currently in an early stage of development and has not undergone comprehensive testing. Features may be incomplete, and bugs should be expected.
+### Showcase
 
-**Use at your own risk.** The software is provided "as is", without warranties, as described in the MIT License.
+<img width="600" alt="software-showcase-1" src="https://github.com/user-attachments/assets/812360d3-d63b-4092-8bcc-1bb0ba57ce71" />
+
+## Development Status
+
+⚠️ **EARLY ALPHA - ACTIVE DEVELOPMENT**
+
+OpenSkybox is functional and capable of configuring and baking custom skyboxes, but the project is still in an early stage of development.
+
+Features are still subject to change. Some planned functionality has not yet been implemented, and the software has not undergone comprehensive testing.
+Bugs and incomplete features should be expected.
+
+The project is being developed with flexibility in mind.
+
+### Planned Features
+
+- Panoramic/equirectangular output formats
+- More advanced procedural cloud and noise configuration
+- Built-in GLSL shader editor & user-defined GLSL shaders
+- Additional atmospheric controls
+
+This roadmap is subject to change as development progresses.
 
 ## Dependencies
 
@@ -25,4 +47,4 @@ OpenSkybox is currently in an early stage of development and has not undergone c
 
 OpenSkybox is licensed under the MIT License.
 
-The project aims to allow users to freely use the skyboxes they create, including in commercial projects, without royalties or attribution requirements.
+The project is intended to allow users to freely use the skyboxes and other assets they create with OpenSkybox, including in commercial projects, without royalties or attribution requirements.
