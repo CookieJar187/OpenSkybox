@@ -4,7 +4,7 @@ vec3 getClouds(const vec3 skyColor, const vec3 direction)
 
     for (int i = 0; i < uCloudLayerCount; i++)
     {
-        CloudLayer layer = uCloudLayers[i];
+        Cloud layer = uCloudLayers[i];
 
         if (!layer.enabled)
             continue;
@@ -19,6 +19,7 @@ vec3 getClouds(const vec3 skyColor, const vec3 direction)
             float cloudNoise = valueNoise(cloudUV);
 
             float alpha = smoothstep(0.4, 0.7, cloudNoise);
+            alpha *= layer.opacity;
 
             vec3 cloudColor = vec3(1.0);
 

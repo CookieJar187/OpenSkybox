@@ -75,8 +75,24 @@ private:
         float sunSize = 1.0f;
 
         // Clouds
-        struct CloudLayer
+        const char *noiseTypes[3] = {
+            "Value Noise",
+            "Perlin Noise",
+            "Voronoi Noise"
+        };
+
+        struct Noise
         {
+            float scale = 0.1f;
+            float intensity = 1.0f;
+            int type = 0;
+            bool enabled = true;
+            bool inverted = false;
+        };
+
+        struct Cloud
+        {
+            std::vector<Noise> noise = { Noise() };
             float altitude = 1000.0f;
             float scale = 0.1f;
             float opacity = 1.0f;
@@ -85,7 +101,7 @@ private:
 
         bool cloudsEnabled = true;
 
-        std::vector<CloudLayer> cloudLayers = {};
+        std::vector<Cloud> cloudLayers = {};
 
     } sky;
 

@@ -1,5 +1,6 @@
 #version 330 core
 
+#define MAX_NOISE_LAYERS 16
 #define MAX_CLOUD_LAYERS 16
 
 //#include "includes/noise/utils.glsl"
@@ -32,7 +33,6 @@ uniform float upperTransitionWidth;
 uniform float lowerTransitionPosition;
 uniform float lowerTransitionWidth;
 
-
 // Sun
 uniform bool sunEnabled;
 uniform vec3 sunColor;
@@ -42,18 +42,32 @@ uniform float sunIntensity;
 uniform float sunGlare;
 uniform float sunSize;
 
+// Noise
+
+struct NoiseLayer
+{
+    float scale;
+    float opacity;
+    int type;
+};
+
+uniform NoiseLayer uNoiseLayers[MAX_NOISE_LAYERS];
+
 // Clouds
-struct CloudLayer
+struct Cloud
 {
     float altitude;
     float scale;
     float opacity;
     bool enabled;
+
+    int noiseOffset;
+    int noiseCount;
 };
 
 uniform bool cloudsEnabled;
 uniform int uCloudLayerCount;
-uniform CloudLayer uCloudLayers[MAX_CLOUD_LAYERS];
+uniform Cloud uCloudLayers[MAX_CLOUD_LAYERS];
 
 //
 vec3 getCubemapDirection(vec2 uv, int face)

@@ -45,7 +45,7 @@ void EditorElements::PropertiesUiElement::SunUi::build()
         }
 
         { // Sun Elevation
-            auto value = config->getSky().sunAzimuth;
+            auto value = config->getSky().sunElevation;
 
             if (ImGui::SliderAngle(
                 "Sun Elevation",
