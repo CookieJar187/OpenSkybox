@@ -49,9 +49,11 @@ struct NoiseLayer
     float scale;
     float opacity;
     int type;
+    bool inverted;
 };
 
 uniform NoiseLayer uNoiseLayers[MAX_NOISE_LAYERS];
+uniform int uNoiseLayerCount;
 
 // Clouds
 struct Cloud
@@ -59,15 +61,14 @@ struct Cloud
     float altitude;
     float scale;
     float opacity;
-    bool enabled;
 
     int noiseOffset;
     int noiseCount;
 };
 
 uniform bool cloudsEnabled;
-uniform int uCloudLayerCount;
 uniform Cloud uCloudLayers[MAX_CLOUD_LAYERS];
+uniform int uCloudLayerCount;
 
 //
 vec3 getCubemapDirection(vec2 uv, int face)

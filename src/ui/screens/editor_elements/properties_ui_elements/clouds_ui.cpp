@@ -26,7 +26,6 @@ void EditorElements::PropertiesUiElement::CloudsUi::build()
             if (ImGui::Button("[ + Add Layer ]"))
             {
                 config->editSky().cloudLayers.emplace_back();
-                std::cout << "new cloud layer added!\n";
             }
         }
 
@@ -165,7 +164,7 @@ void EditorElements::PropertiesUiElement::CloudsUi::build()
                 }
 
                 { // Noise Intensity
-                    auto value = config->getSky().cloudLayers[cloudIndex].noise[noiseIndex].intensity;
+                    auto value = config->getSky().cloudLayers[cloudIndex].noise[noiseIndex].opacity;
 
                     if (ImGui::DragFloat(
                         "Noise Intensity",
@@ -174,7 +173,7 @@ void EditorElements::PropertiesUiElement::CloudsUi::build()
                         0.0f,
                         1.0f
                     ))
-                        config->editSky().cloudLayers[cloudIndex].noise[noiseIndex].intensity = value;
+                        config->editSky().cloudLayers[cloudIndex].noise[noiseIndex].opacity = value;
                 }
 
                 { // Noise Inverter

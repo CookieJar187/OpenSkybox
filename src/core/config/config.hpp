@@ -84,7 +84,7 @@ private:
         struct Noise
         {
             float scale = 0.1f;
-            float intensity = 1.0f;
+            float opacity = 1.0f;
             int type = 0;
             bool enabled = true;
             bool inverted = false;
@@ -94,7 +94,7 @@ private:
         {
             std::vector<Noise> noise = { Noise() };
             float altitude = 1000.0f;
-            float scale = 0.1f;
+            float scale = 1.0f;
             float opacity = 1.0f;
             bool enabled = true;
         };

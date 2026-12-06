@@ -127,30 +127,88 @@ void ConfigApplier::applySky()
         glGetUniformLocation(shaderProgram, "cloudsEnabled"),
         config->sky.cloudsEnabled
     );
-    glUniform1i(
-        glGetUniformLocation(shaderProgram, "uCloudLayerCount"),
-        config->sky.cloudLayers.size()
-    );
 
-    for (std::size_t i = 0; i < config->sky.cloudLayers.size(); i++)
     {
-        const auto& cloud = config->sky.cloudLayers[i];
+        int previousNoiseOffset = 0;
+        int cloudCount = 0;
 
-        glUniform1f(
-            glGetUniformLocation(shaderProgram, ("uCloudLayers[" + std::to_string(i) + "].altitude").c_str()),
-            cloud.altitude
-        );
-        glUniform1f(
-            glGetUniformLocation(shaderProgram, ("uCloudLayers[" + std::to_string(i) + "].scale").c_str()),
-            cloud.scale
-        );
-        glUniform1f(
-            glGetUniformLocation(shaderProgram, ("uCloudLayers[" + std::to_string(i) + "].opacity").c_str()),
-            cloud.opacity
-        );
+        for (
+            std::size_t cloudIndex = 0;
+            cloudIndex < config->sky.cloudLayers.size();
+            cloudIndex++
+        ){
+            const auto& cloud = config->sky.cloudLayers[cloudIndex];
+
+            if (!cloud.enabled)
+                continue;
+
+            // Cloud properties
+            glUniform1f(
+                glGetUniformLocation(shaderProgram, ("uCloudLayers[" + std::to_string(cloudCount) + "].altitude").c_str()),
+                cloud.altitude
+            );
+            glUniform1f(
+                glGetUniformLocation(shaderProgram, ("uCloudLayers[" + std::to_string(cloudCount) + "].scale").c_str()),
+                cloud.scale
+            );
+            glUniform1f(
+                glGetUniformLocation(shaderProgram, ("uCloudLayers[" + std::to_string(cloudCount) + "].opacity").c_str()),
+                cloud.opacity
+            );
+
+            // Noise offset + count
+            glUniform1i(
+                glGetUniformLocation(shaderProgram, ("uCloudLayers[" + std::to_string(cloudCount) + "].noiseOffset").c_str()),
+                previousNoiseOffset
+            );
+
+            // Noise properties
+            int noiseCount = 0;
+
+            for (
+                std::size_t noiseIndex = 0;
+                noiseIndex < cloud.noise.size();
+                noiseIndex++
+            ){
+                const auto& noise = cloud.noise[noiseIndex];
+
+                if (!noise.enabled)
+                    continue;
+
+                const std::size_t globalNoiseIndex = previousNoiseOffset + noiseCount;
+
+                glUniform1f(
+                    glGetUniformLocation(shaderProgram, ("uNoiseLayers[" + std::to_string(globalNoiseIndex) + "].scale").c_str()),
+                    noise.scale
+                );
+                glUniform1f(
+                    glGetUniformLocation(shaderProgram, ("uNoiseLayers[" + std::to_string(globalNoiseIndex) + "].opacity").c_str()),
+                    noise.opacity
+                );
+                glUniform1i(
+                    glGetUniformLocation(shaderProgram, ("uNoiseLayers[" + std::to_string(globalNoiseIndex) + "].type").c_str()),
+                    static_cast<int>(noise.type)
+                );
+                glUniform1i(
+                    glGetUniformLocation(shaderProgram, ("uNoiseLayers[" + std::to_string(globalNoiseIndex) + "].inverted").c_str()),
+                    noise.inverted
+                );
+
+                noiseCount++;
+            }
+
+            glUniform1i(
+                glGetUniformLocation(shaderProgram, ("uCloudLayers[" + std::to_string(cloudCount) + "].noiseCount").c_str()),
+                noiseCount
+            );
+
+            previousNoiseOffset += noiseCount;
+            cloudCount++;
+        }
+
         glUniform1i(
-            glGetUniformLocation(shaderProgram, ("uCloudLayers[" + std::to_string(i) + "].enabled").c_str()),
-            cloud.enabled
+            glGetUniformLocation(shaderProgram, "uCloudLayerCount"),
+            cloudCount
         );
     }
 
