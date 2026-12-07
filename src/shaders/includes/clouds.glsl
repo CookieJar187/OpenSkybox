@@ -15,6 +15,9 @@ float evaluateNoise(
         case 2:
             cloudNoise = voronoiNoise(uv);
             break;
+        case 3:
+            cloudNoise = simplexNoise(uv);
+            break;
         default:
             cloudNoise = 1.0;
             break;

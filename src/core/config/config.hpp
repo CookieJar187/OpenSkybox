@@ -75,10 +75,11 @@ private:
         float sunSize = 1.0f;
 
         // Clouds
-        const char *noiseTypes[3] = {
+        const char *noiseTypes[4] = {
             "Value Noise",
             "Perlin Noise",
-            "Voronoi Noise"
+            "Voronoi Noise",
+            "Simplex Noise"
         };
 
         struct Noise

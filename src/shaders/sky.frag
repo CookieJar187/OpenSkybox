@@ -7,6 +7,7 @@
 //#include "includes/noise/value_noise.glsl"
 //#include "includes/noise/perlin_noise.glsl"
 //#include "includes/noise/voronoi_noise.glsl"
+//#include "includes/noise/simplex_noise.glsl"
 
 out vec4 FragColor;
 
