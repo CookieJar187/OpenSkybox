@@ -85,9 +85,12 @@ private:
         {
             float scale = 0.1f;
             float opacity = 1.0f;
+
+            float upperThreshold = 0.7f;
+            float lowerThreshold = 0.3f;
+
             int type = 0;
             bool enabled = true;
-            bool inverted = false;
         };
 
         struct Cloud

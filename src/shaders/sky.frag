@@ -48,8 +48,9 @@ struct NoiseLayer
 {
     float scale;
     float opacity;
+    float upperThreshold;
+    float lowerThreshold;
     int type;
-    bool inverted;
 };
 
 uniform NoiseLayer uNoiseLayers[MAX_NOISE_LAYERS];

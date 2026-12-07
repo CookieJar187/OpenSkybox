@@ -176,14 +176,28 @@ void EditorElements::PropertiesUiElement::CloudsUi::build()
                         config->editSky().cloudLayers[cloudIndex].noise[noiseIndex].opacity = value;
                 }
 
-                { // Noise Inverter
-                    auto value = config->getSky().cloudLayers[cloudIndex].noise[noiseIndex].inverted;
+                { // Noise Threshold
+                    auto upperValue = config->getSky().cloudLayers[cloudIndex].noise[noiseIndex].upperThreshold;
 
-                    if (ImGui::Checkbox(
-                        "Noise Inverted",
-                        &value
+                    if (ImGui::SliderFloat(
+                        "Noise Upper Threshold",
+                        &upperValue,
+                        0.0f,
+                        1.0f
                     ))
-                        config->editSky().cloudLayers[cloudIndex].noise[noiseIndex].inverted = value;
+                        config->editSky().cloudLayers[cloudIndex].noise[noiseIndex].upperThreshold = upperValue;
+                }
+
+                { // Noise Lower Threshold
+                    auto value = config->getSky().cloudLayers[cloudIndex].noise[noiseIndex].lowerThreshold;
+
+                    if (ImGui::SliderFloat(
+                        "Noise Lower Threshold",
+                        &value,
+                        0.0f,
+                        1.0f
+                    ))
+                        config->editSky().cloudLayers[cloudIndex].noise[noiseIndex].lowerThreshold = value;
                 }
 
                 { // Remove Noise Layer

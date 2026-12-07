@@ -1,11 +1,10 @@
 float evaluateNoise(
     vec2 uv,
-    int type,
-    bool inverted
+    NoiseLayer noise
 ){
     float cloudNoise = valueNoise(uv);
 
-    switch (type) {
+    switch (noise.type) {
 
         case 0:
             cloudNoise = valueNoise(uv);
@@ -21,10 +20,11 @@ float evaluateNoise(
             break;
     }
 
-    float alpha = smoothstep(0.4, 0.7, cloudNoise);
-
-    if (inverted)
-        alpha = 1 - alpha;
+    float alpha = smoothstep(
+        noise.lowerThreshold,
+        noise.upperThreshold,
+        cloudNoise
+    );
 
     return alpha;
 }
@@ -61,8 +61,7 @@ vec3 getClouds(const vec3 skyColor, const vec3 direction)
 
                 float value = evaluateNoise(
                     cloudUV * noise.scale,
-                    noise.type,
-                    noise.inverted
+                    noise
                 );
 
                 totalNoise += value * noise.opacity;

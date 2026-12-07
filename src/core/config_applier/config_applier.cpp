@@ -189,9 +189,13 @@ void ConfigApplier::applySky()
                     glGetUniformLocation(shaderProgram, ("uNoiseLayers[" + std::to_string(globalNoiseIndex) + "].type").c_str()),
                     static_cast<int>(noise.type)
                 );
-                glUniform1i(
-                    glGetUniformLocation(shaderProgram, ("uNoiseLayers[" + std::to_string(globalNoiseIndex) + "].inverted").c_str()),
-                    noise.inverted
+                glUniform1f(
+                    glGetUniformLocation(shaderProgram, ("uNoiseLayers[" + std::to_string(globalNoiseIndex) + "].upperThreshold").c_str()),
+                    noise.upperThreshold
+                );
+                glUniform1f(
+                    glGetUniformLocation(shaderProgram, ("uNoiseLayers[" + std::to_string(globalNoiseIndex) + "].lowerThreshold").c_str()),
+                    noise.lowerThreshold
                 );
 
                 noiseCount++;
