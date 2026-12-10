@@ -3,36 +3,27 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
+#include "core.hpp"
 #include "file_dialog.hpp"
 
-#include "state.hpp"
-#include "config.hpp"
-#include "screens.hpp"
-#include "skybox_exporter.hpp"
+#include "main_menu_ui.hpp"
+#include "export_ui.hpp"
+#include "editor_ui.hpp"
 
 class UiRoot{
 private:
-    State *state;
-    Config *config;
-    SkyboxExporter *skyboxExporter;
+    Core *core;
 
     FileDialog fileDialog;
 
-    Screen::MainMenuScreen mainMenuScreen{state};
-    Screen::EditorScreen editorScreen{state, config};
-    Screen::ExportScreen exportScreen{
-        state,
-        config,
-        skyboxExporter,
-        fileDialog
-    };
+    MainMenuUi mainMenuUi{*core};
+    EditorUi editorUi{*core};
+    ExportUi exportUi{*core, fileDialog};
     
 public:
     UiRoot(
-        State &state,
         GLFWwindow *window,
-        Config &config,
-        SkyboxExporter &skyboxExporter
+        Core &core
     );
     ~UiRoot();
 

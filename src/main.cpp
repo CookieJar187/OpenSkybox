@@ -7,13 +7,9 @@
 #include <GLFW/glfw3.h>
 
 #include "shader_loader.hpp"
-#include "camera.hpp"
-#include "state.hpp"
 #include "ui_root.hpp"
-#include "skybox_exporter.hpp"
 
-#include "config.hpp"
-#include "config_applier.hpp"
+#include "core.hpp"
 
 void setWindowIcon(GLFWwindow *window)
 {
@@ -70,62 +66,51 @@ int main()
     }
 
     //
-    Camera camera{window};
-    State state{};
-
     GLuint skyVAO;
     glGenVertexArrays(1, &skyVAO);
 
-    unsigned int skyProgram = make_shader(
+    Core core{window};
+    core.resourceManager.addShader(
+        "skyProgram",
         "src/shaders/sky.vert",
         "src/shaders/sky.frag"
     );
+    core.resourceManager.addShader(
+        "noisePreviewProgram",
+        "src/shaders/noise_preview/noise_preview.vert",
+        "src/shaders/noise_preview/noise_preview.frag"
+    );
+    unsigned int skyProgram =
+        core.resourceManager.getShader("skyProgram")->id;
 
-    Config config{};
-
-    ConfigApplier configApplier {
-        config,
-        skyProgram,
-        camera
-    };
-
-    SkyboxExporter skyboxExporter {
-        skyProgram,
-        skyVAO,
-        configApplier
-    };
+    core.init(skyProgram, skyVAO);
 
     {
-        UiRoot uiRoot {
-            state,
-            window,
-            config,
-            skyboxExporter
-        };
+        UiRoot uiRoot{window, core};
 
         while (!glfwWindowShouldClose(window))
         {
             glfwPollEvents();
 
             uiRoot.build();
-            camera.update();
+            core.camera.update();
 
             int width, height;
             glfwGetFramebufferSize(window, &width, &height);
 
             glViewport(0, 0, width, height);
 
-            glClear(GL_COLOR_BUFFER_BIT);
-
-            glUseProgram(skyProgram);
-            camera.apply(skyProgram);
-            configApplier.applyIfDirty();
-
             glUniform2f(
                 glGetUniformLocation(skyProgram, "uResolution"),
                 static_cast<float>(width),
                 static_cast<float>(height)
             );
+
+            glClear(GL_COLOR_BUFFER_BIT);
+
+            glUseProgram(skyProgram);
+            core.camera.apply(skyProgram);
+            core.configApplier.applyIfDirty();
 
             glBindVertexArray(skyVAO);
             glDrawArrays(GL_TRIANGLES, 0, 3);
@@ -134,7 +119,7 @@ int main()
 
             glfwSwapBuffers(window);
 
-            if (state.getState() == StateType::Exit)
+            if (core.state.getState() == StateType::Exit)
                 break;
         }
     }

@@ -4,14 +4,16 @@
 #include <GLFW/glfw3.h>
 
 ConfigApplier::ConfigApplier(
-    Config &config,
-    unsigned int shaderProgram,
-    Camera &camera
+    Config &config, Camera &camera
 ) :
     config(&config),
-    shaderProgram(shaderProgram),
     camera(&camera)
 {}
+
+void ConfigApplier::setShaderProgram(unsigned int shaderProgram)
+{
+    this->shaderProgram = shaderProgram;
+}
 
 void ConfigApplier::applySky()
 {

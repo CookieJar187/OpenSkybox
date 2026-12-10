@@ -1,20 +1,17 @@
-#include "screens.hpp"
+#include "export_ui.hpp"
 
-Screen::ExportScreen::ExportScreen(
-    State *state,
-    Config *config,
-    SkyboxExporter *skyboxExporter,
+#include <imgui.h>
+#include <imgui_impl_glfw.h>
+#include <imgui_impl_opengl3.h>
+
+ExportUi::ExportUi(
+    Core &core,
     FileDialog &fileDialog
-) :
-    state(state),
-    config(config),
-    skyboxExporter(skyboxExporter),
-    fileDialog(&fileDialog)
-{}
+) : core(&core), fileDialog(&fileDialog) {}
 
-Screen::ExportScreen::~ExportScreen() {}
+ExportUi::~ExportUi() {}
 
-void Screen::ExportScreen::build() {
+void ExportUi::build() {
 
     ImGuiWindowFlags flags =
         ImGuiWindowFlags_NoCollapse;
@@ -35,7 +32,7 @@ void Screen::ExportScreen::build() {
     ImGui::Begin("Export", nullptr, flags);
 
     // Resolution
-    int resolution = skyboxExporter->getResolution();
+    int resolution = core->skyboxExporter.getResolution();
     if (ImGui::DragInt(
         "Export Resolution",
         &resolution,
@@ -43,15 +40,15 @@ void Screen::ExportScreen::build() {
         SkyboxExporter::minResolution,
         SkyboxExporter::maxResolution
     )) {
-        skyboxExporter->setResolution(resolution);
+        core->skyboxExporter.setResolution(resolution);
     }
 
     // Directory
     std::filesystem::path dir =
-        skyboxExporter->getExportPath();
+        core->skyboxExporter.getExportPath();
 
     // Export path validity
-    if (!skyboxExporter->isExportPathValid())
+    if (!core->skyboxExporter.isExportPathValid())
     {
         ImGui::TextUnformatted("Invalid Export Path, Check Again.");
     }
@@ -73,7 +70,7 @@ void Screen::ExportScreen::build() {
     if (enterPressed || editingFinished)
     {
         std::filesystem::path newPath{dirString};
-        skyboxExporter->setExportPath(newPath);
+        core->skyboxExporter.setExportPath(newPath);
     }
 
     // Choose export path button
@@ -83,18 +80,18 @@ void Screen::ExportScreen::build() {
             fileDialog->promptDirSelect();
 
         if (std::filesystem::is_directory(newDir))
-            skyboxExporter->setExportPath(newDir);
+            core->skyboxExporter.setExportPath(newDir);
     }
 
     if (ImGui::Button("Close")) {
-        state->setState(StateType::Editor);
+        core->state.setState(StateType::Editor);
     }
 
     // Export button
     if (ImGui::Button("Export"))
     {
         int exportStatus =
-            skyboxExporter->tryExportPng();
+            core->skyboxExporter.tryExportPng();
 
         if (exportStatus == 1)
         {
@@ -110,7 +107,7 @@ void Screen::ExportScreen::build() {
     if (ImGui::BeginPopup("Export Error"))
     {
         ImGui::TextUnformatted("Export Failed.");
-        ImGui::TextUnformatted(skyboxExporter->getErrorMessage().c_str());
+        ImGui::TextUnformatted(core->skyboxExporter.getErrorMessage().c_str());
 
         if (ImGui::Button("OK"))
             ImGui::CloseCurrentPopup();

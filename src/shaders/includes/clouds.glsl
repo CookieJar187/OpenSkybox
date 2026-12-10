@@ -1,37 +1,3 @@
-float evaluateNoise(
-    vec2 uv,
-    NoiseLayer noise
-){
-    float cloudNoise = valueNoise(uv);
-
-    switch (noise.type) {
-
-        case 0:
-            cloudNoise = valueNoise(uv);
-            break;
-        case 1:
-            cloudNoise = perlinNoise(uv);
-            break;
-        case 2:
-            cloudNoise = voronoiNoise(uv);
-            break;
-        case 3:
-            cloudNoise = simplexNoise(uv);
-            break;
-        default:
-            cloudNoise = 1.0;
-            break;
-    }
-
-    float alpha = smoothstep(
-        noise.lowerThreshold,
-        noise.upperThreshold,
-        cloudNoise
-    );
-
-    return alpha;
-}
-
 vec3 getClouds(const vec3 skyColor, const vec3 direction)
 {
     vec3 color = skyColor;

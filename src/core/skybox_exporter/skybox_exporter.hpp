@@ -11,11 +11,10 @@ public:
     static const int minResolution = 4;
     static const int maxResolution = 8192;
 
-    SkyboxExporter(
-        unsigned int &shaderProgram,
-        unsigned int &skyVAO,
-        ConfigApplier &configApplier
-    );
+    SkyboxExporter(ConfigApplier &configApplier);
+
+    void setShaderProgram(unsigned int &shaderProgram);
+    void setVAO(unsigned int &VAO);
 
     void setExportPath(std::filesystem::path &path);
     void setResolution(int resolution);
@@ -28,9 +27,10 @@ public:
     int tryExportPng();
 
 private:
-    unsigned int &shaderProgram;
-    unsigned int &skyVAO;
     ConfigApplier *configApplier;
+
+    unsigned int shaderProgram;
+    unsigned int skyVAO;
 
     std::filesystem::path exportPath =
         std::filesystem::current_path();

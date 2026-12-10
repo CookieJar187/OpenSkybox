@@ -1,18 +1,22 @@
-#include "screens.hpp"
+#include "main_menu_ui.hpp"
+
+#include <imgui.h>
+#include <imgui_impl_glfw.h>
+#include <imgui_impl_opengl3.h>
 
 #include "texture_loader.hpp"
 
-Screen::MainMenuScreen::MainMenuScreen(State *state) : state(state) 
+MainMenuUi::MainMenuUi(Core &core) : core(&core) 
 {
     appIcon = TextureLoader::load("src/assets/icon.png");
 }
 
-Screen::MainMenuScreen::~MainMenuScreen()
+MainMenuUi::~MainMenuUi()
 {
     TextureLoader::destroy(appIcon);
 }
 
-void Screen::MainMenuScreen::build()
+void MainMenuUi::build()
 {
     // Window init
     ImGuiWindowFlags flags =
@@ -35,7 +39,7 @@ void Screen::MainMenuScreen::build()
 
     ImGui::Begin("OpenSkybox", &open, flags);
     if (open == false)
-        state->setState(StateType::Editor);
+        core->state.setState(StateType::Editor);
 
     // Text
     float width = ImGui::GetWindowWidth();
@@ -60,7 +64,7 @@ void Screen::MainMenuScreen::build()
     // Buttons
     if (ImGui::Button("Start"))
     {
-        state->setState(StateType::Editor);
+        core->state.setState(StateType::Editor);
     }
 
     if (ImGui::Button("Tutorial"))
@@ -70,7 +74,7 @@ void Screen::MainMenuScreen::build()
 
     if (ImGui::Button("Exit App"))
     {
-        state->setState(StateType::Exit);
+        core->state.setState(StateType::Exit);
     }
     ImGui::SetWindowFontScale(1.0f);
 

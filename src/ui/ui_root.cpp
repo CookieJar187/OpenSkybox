@@ -1,14 +1,14 @@
 #include "ui_root.hpp"
 
+#include <imgui.h>
+#include <imgui_impl_glfw.h>
+#include <imgui_impl_opengl3.h>
+
 UiRoot::UiRoot(
-    State &state,
     GLFWwindow *window,
-    Config &config,
-    SkyboxExporter &skyboxExporter
-) :
-    state(&state),
-    config(&config),
-    skyboxExporter(&skyboxExporter)
+    Core &core
+)
+: core(&core)
 {
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
@@ -37,18 +37,18 @@ void UiRoot::build()
     ImGui_ImplGlfw_NewFrame();
     ImGui::NewFrame();
 
-    switch (state->getState())
+    switch (core->state.getState())
     {
     case (StateType::MainMenu):
-        mainMenuScreen.build();
+        mainMenuUi.build();
         break;
 
     case (StateType::Editor):
-        editorScreen.build();
+        editorUi.build();
         break;
 
     case (StateType::Export):
-        exportScreen.build();
+        exportUi.build();
         break;
     
     default:

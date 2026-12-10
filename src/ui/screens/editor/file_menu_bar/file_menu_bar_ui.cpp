@@ -1,13 +1,17 @@
-#include "editor_elements.hpp"
+#include "file_menu_bar_ui.hpp"
 
-EditorElements::FileMenuBarUi::FileMenuBarUi(
-    State *state
-) : state(state)
+#include <imgui.h>
+#include <imgui_impl_glfw.h>
+#include <imgui_impl_opengl3.h>
+
+FileMenuBarUi::FileMenuBarUi(
+    Core &core
+) : core(&core)
 {
 
 }
 
-void EditorElements::FileMenuBarUi::build()
+void FileMenuBarUi::build()
 {
     if (ImGui::BeginMainMenuBar()) {
 
@@ -24,11 +28,11 @@ void EditorElements::FileMenuBarUi::build()
             }
             ImGui::Separator();
             if (ImGui::MenuItem("Export", "Ctrl+E")) {
-                state->setState(StateType::Export);
+                core->state.setState(StateType::Export);
             }
             ImGui::Separator();
             if (ImGui::MenuItem("Exit", "Alt+F4")) {
-                state->setState(StateType::Exit);
+                core->state.setState(StateType::Exit);
             }
             ImGui::EndMenu();
         }

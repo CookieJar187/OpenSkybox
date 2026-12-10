@@ -11,16 +11,21 @@
 #include <vector>
 
 SkyboxExporter::SkyboxExporter(
-    unsigned int &shaderProgram,
-    unsigned int &skyVAO,
     ConfigApplier &configApplier
-) :
-    shaderProgram(shaderProgram),
-    skyVAO(skyVAO),
-    configApplier(&configApplier)
-{}
+) : configApplier(&configApplier) {}
 
 // Setters
+void SkyboxExporter::setShaderProgram(
+    unsigned int &shaderProgram
+) {
+    this->shaderProgram = shaderProgram;
+}
+void SkyboxExporter::setVAO(
+    unsigned int &VAO
+) {
+    this->skyVAO = VAO;
+}
+
 void SkyboxExporter::setExportPath(
     std::filesystem::path &path
 ) {

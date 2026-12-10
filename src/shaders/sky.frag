@@ -3,12 +3,6 @@
 #define MAX_NOISE_LAYERS 16
 #define MAX_CLOUD_LAYERS 16
 
-//#include "includes/noise/utils.glsl"
-//#include "includes/noise/value_noise.glsl"
-//#include "includes/noise/perlin_noise.glsl"
-//#include "includes/noise/voronoi_noise.glsl"
-//#include "includes/noise/simplex_noise.glsl"
-
 out vec4 FragColor;
 
 uniform vec2 uResolution;
@@ -43,34 +37,18 @@ uniform float sunIntensity;
 uniform float sunGlare;
 uniform float sunSize;
 
-// Noise
-
-struct NoiseLayer
-{
-    float scale;
-    float opacity;
-    float upperThreshold;
-    float lowerThreshold;
-    int type;
-};
+//#include "shared.glsl"
 
 uniform NoiseLayer uNoiseLayers[MAX_NOISE_LAYERS];
 uniform int uNoiseLayerCount;
 
-// Clouds
-struct Cloud
-{
-    float altitude;
-    float scale;
-    float opacity;
-
-    int noiseOffset;
-    int noiseCount;
-};
-
 uniform bool cloudsEnabled;
 uniform Cloud uCloudLayers[MAX_CLOUD_LAYERS];
 uniform int uCloudLayerCount;
+
+//
+
+//#include "includes/noise/noise.glsl"
 
 //
 vec3 getCubemapDirection(vec2 uv, int face)

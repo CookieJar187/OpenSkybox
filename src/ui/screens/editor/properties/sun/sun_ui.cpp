@@ -1,39 +1,39 @@
-#include "editor_elements.hpp"
+#include "sun_ui.hpp"
 
-EditorElements::PropertiesUiElement::SunUi::SunUi(
-    State *state,
-    Config *config
-) : state(state), config(config)
-{
+#include <imgui.h>
+#include <imgui_impl_glfw.h>
+#include <imgui_impl_opengl3.h>
 
-}
+SunUi::SunUi(
+    Core &core
+) : core(&core) {}
 
-void EditorElements::PropertiesUiElement::SunUi::build()
+void SunUi::build()
 {
     if (ImGui::CollapsingHeader("Sun"))
     {
         { // Sun Enabled
-            auto value = config->getSky().sunEnabled;
+            auto value = core->config.getSky().sunEnabled;
 
             if (ImGui::Checkbox(
                 "Sun Enabled",
                 &value
             ))
-                config->editSky().sunEnabled = value;
+                core->config.editSky().sunEnabled = value;
         }
 
         { // Sun Color
-            auto value = config->getSky().sunColor;
+            auto value = core->config.getSky().sunColor;
 
             if (ImGui::ColorEdit3(
                 "Sun Color",
                 value.data()
             ))
-                config->editSky().sunColor = value;
+                core->config.editSky().sunColor = value;
         }
 
         { // Sun Azimuth
-            auto value = config->getSky().sunAzimuth;
+            auto value = core->config.getSky().sunAzimuth;
 
             if (ImGui::SliderAngle(
                 "Sun Azimuth",
@@ -41,11 +41,11 @@ void EditorElements::PropertiesUiElement::SunUi::build()
                 -180.0f,
                 180.0f
             ))
-                config->editSky().sunAzimuth = value;
+                core->config.editSky().sunAzimuth = value;
         }
 
         { // Sun Elevation
-            auto value = config->getSky().sunElevation;
+            auto value = core->config.getSky().sunElevation;
 
             if (ImGui::SliderAngle(
                 "Sun Elevation",
@@ -53,11 +53,11 @@ void EditorElements::PropertiesUiElement::SunUi::build()
                 -90.0f,
                 90.0f
             ))
-                config->editSky().sunElevation = value;
+                core->config.editSky().sunElevation = value;
         }
 
         { // Sun Intensity
-            auto value = config->getSky().sunIntensity;
+            auto value = core->config.getSky().sunIntensity;
 
             if (ImGui::DragFloat(
                 "Sun Intensity",
@@ -66,11 +66,11 @@ void EditorElements::PropertiesUiElement::SunUi::build()
                 0.0f,
                 10.0f
             ))
-                config->editSky().sunIntensity = value;
+                core->config.editSky().sunIntensity = value;
         }
 
         { // Sun Glare
-            auto value = config->getSky().sunGlare;
+            auto value = core->config.getSky().sunGlare;
 
             if (ImGui::DragFloat(
                 "Sun Glare",
@@ -79,11 +79,11 @@ void EditorElements::PropertiesUiElement::SunUi::build()
                 0.0f,
                 10.0f
             ))
-                config->editSky().sunGlare = value;
+                core->config.editSky().sunGlare = value;
         }
 
         { // Sun Size
-            auto value = config->getSky().sunSize;
+            auto value = core->config.getSky().sunSize;
 
             if (ImGui::DragFloat(
                 "Sun Size",
@@ -92,7 +92,7 @@ void EditorElements::PropertiesUiElement::SunUi::build()
                 0.0f,
                 100.0f
             ))
-                config->editSky().sunSize = value;
+                core->config.editSky().sunSize = value;
 
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip("Angular radius in degrees.");

@@ -7,8 +7,9 @@ class ConfigApplier
 {
 private:
     Config *config;
-    unsigned int shaderProgram;
     Camera *camera;
+
+    unsigned int shaderProgram;
 
     void applySky();
     void applyEditor();
@@ -16,9 +17,10 @@ private:
 public:
     ConfigApplier(
         Config &config,
-        unsigned int shaderProgram,
         Camera &camera
     );
+
+    void setShaderProgram(unsigned int shaderProgram);
 
     void applyIfDirty();
 };

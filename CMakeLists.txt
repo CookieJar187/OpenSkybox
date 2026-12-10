@@ -26,28 +26,33 @@ add_executable(program
     # Skybox exporter
     src/core/skybox_exporter/skybox_exporter.cpp
 
-    # File dialog
-    src/ui/utilities/file_dialog.cpp
+    # Resource manager
+    src/core/resource_manager/resource_manager.cpp
 
     # UI
     src/ui/ui_root.cpp
-    src/ui/screens/main_menu_screen.cpp
-    src/ui/screens/export_screen.cpp
-    src/ui/screens/editor_screen.cpp
-    src/ui/screens/editor_elements/file_menu_bar_ui.cpp
-    src/ui/screens/editor_elements/properties_ui.cpp
-    src/ui/screens/editor_elements/camera_settings_ui.cpp
-    src/ui/screens/editor_elements/properties_ui_elements/atmosphere_ui.cpp
-    src/ui/screens/editor_elements/properties_ui_elements/sun_ui.cpp
-    src/ui/screens/editor_elements/properties_ui_elements/clouds_ui.cpp
+    src/ui/utilities/file_dialog.cpp
+    src/ui/screens/main_menu/main_menu_ui.cpp
+    src/ui/screens/export/export_ui.cpp
+    src/ui/screens/editor/editor_ui.cpp
+    src/ui/screens/editor/camera_settings/camera_settings.cpp
+    src/ui/screens/editor/file_menu_bar/file_menu_bar_ui.cpp
+    src/ui/screens/editor/properties/properties_ui.cpp
+    src/ui/screens/editor/properties/atmosphere/atmosphere_ui.cpp
+    src/ui/screens/editor/properties/sun/sun_ui.cpp
+    src/ui/screens/editor/properties/clouds/clouds_ui.cpp
 )
 
 target_include_directories(program PRIVATE
+    src/core
+
     src/core/camera
     src/core/state
     src/core/loaders/shader_loader
     src/core/loaders/texture_loader
-    src/core/texture
+
+    # Resources
+    src/core/resources
 
     # Config
     src/core/config
@@ -56,13 +61,21 @@ target_include_directories(program PRIVATE
     # Skybox exporter
     src/core/skybox_exporter
 
-    # File dialog
-    src/ui/utilities
+    # Resource manager
+    src/core/resource_manager
 
     # UI
     src/ui
-    src/ui/screens
-    src/ui/screens/editor_elements
+    src/ui/utilities
+    src/ui/screens/main_menu
+    src/ui/screens/export
+    src/ui/screens/editor
+    src/ui/screens/editor/camera_settings
+    src/ui/screens/editor/file_menu_bar
+    src/ui/screens/editor/properties
+    src/ui/screens/editor/properties/atmosphere
+    src/ui/screens/editor/properties/sun
+    src/ui/screens/editor/properties/clouds
 
     # Dependencies
     dependencies/GLSL-Include/src
