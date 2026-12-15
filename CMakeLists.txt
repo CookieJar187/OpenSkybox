@@ -31,7 +31,8 @@ add_executable(program
 
     # UI
     src/ui/ui_root.cpp
-    src/ui/utilities/file_dialog.cpp
+    src/ui/utilities/file_dialog/file_dialog.cpp
+    src/ui/utilities/noise_preview/noise_preview_ui.cpp
     src/ui/screens/main_menu/main_menu_ui.cpp
     src/ui/screens/export/export_ui.cpp
     src/ui/screens/editor/editor_ui.cpp
@@ -66,7 +67,8 @@ target_include_directories(program PRIVATE
 
     # UI
     src/ui
-    src/ui/utilities
+    src/ui/utilities/file_dialog
+    src/ui/utilities/noise_preview
     src/ui/screens/main_menu
     src/ui/screens/export
     src/ui/screens/editor

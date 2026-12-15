@@ -33,7 +33,7 @@ vec3 getClouds(const vec3 skyColor, const vec3 direction)
                     noise
                 );
 
-                totalNoise += value * noise.opacity;
+                totalNoise += value;
             }
 
             float alpha = clamp(totalNoise * cloud.opacity, 0.0, 1.0);

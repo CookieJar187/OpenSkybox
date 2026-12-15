@@ -49,3 +49,12 @@ This roadmap is subject to change as development progresses.
 OpenSkybox is licensed under the MIT License.
 
 The project is intended to allow users to freely use the skyboxes and other assets they create with OpenSkybox, including in commercial projects, without royalties or attribution requirements.
+
+## Support The Project
+
+If you find OpenSkybox useful and would like to support its development,
+consider making a donation.
+
+Donations are optional and help support continued development.
+
+[Donate](https://paypal.me/CookieJar187)

@@ -9,7 +9,7 @@ uniform NoiseLayer uNoiseLayer;
 
 void main()
 {
-    vec2 uv = gl_FragCoord.xy / 1024;
+    vec2 uv = gl_FragCoord.xy / 256;
 
     float noise = evaluateNoise(uv, uNoiseLayer);
 

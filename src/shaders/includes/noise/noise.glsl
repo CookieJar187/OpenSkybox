@@ -8,7 +8,7 @@ float evaluateNoise(
     vec2 uv,
     NoiseLayer noise
 ){
-    float cloudNoise = valueNoise(uv);
+    float cloudNoise;
 
     switch (noise.type) {
 
@@ -35,5 +35,5 @@ float evaluateNoise(
         cloudNoise
     );
 
-    return alpha;
+    return alpha * noise.opacity;
 }

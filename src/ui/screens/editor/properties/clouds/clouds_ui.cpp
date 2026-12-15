@@ -123,16 +123,6 @@ void CloudsUi::build()
                 ImGui::PushID(noiseIndex);
                 ImGui::Indent();
 
-                { // Noise Preview
-                    ImVec2 previewSize(200.0f, 200.0f);
-                    /*
-                    ImGui::Image(
-                        (ImTextureID)(intptr_t)previewTexture,
-                        previewSize
-                    );
-                    */
-                }
-
                 { // Noise Type
                     if (ImGui::BeginCombo(
                         "Noise Type",
@@ -217,15 +207,32 @@ void CloudsUi::build()
                         core->config.editSky().cloudLayers[cloudIndex].noise[noiseIndex].lowerThreshold = value;
                 }
 
+                { // Noise Preview
+                    if (noiseIndex >= noisePreviewUis.size())
+                    {
+                        noisePreviewUis.emplace_back(*core);
+                    }
+
+                    if (core->config.getSky().dirty)
+                    {
+                        noisePreviewUis[noiseIndex].update(
+                            core->config.getSky().cloudLayers[cloudIndex].noise[noiseIndex].scale,
+                            core->config.getSky().cloudLayers[cloudIndex].noise[noiseIndex].opacity,
+                            core->config.getSky().cloudLayers[cloudIndex].noise[noiseIndex].upperThreshold,
+                            core->config.getSky().cloudLayers[cloudIndex].noise[noiseIndex].lowerThreshold,
+                            core->config.getSky().cloudLayers[cloudIndex].noise[noiseIndex].type
+                        );
+                    }
+
+                    noisePreviewUis[noiseIndex].render();
+                }
+
                 { // Remove Noise Layer
                     if (ImGui::Button("[ - Remove Noise ]"))
                     {
                         std::cout << "layer removal requested!\n";
                     }
                 }
-
-                //if (core->config.getSky().dirty)
-                //    std::cout << "SKY DIRTY!\n";
 
                 ImGui::Separator();
                 ImGui::Unindent();
