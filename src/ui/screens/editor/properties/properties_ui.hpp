@@ -11,11 +11,16 @@ class PropertiesUi
 private:
     Core *core;
 
+    bool *propertiesOpen;
+
     AtmosphereUi atmosphereUi{*core};
     SunUi sunUi{*core};
     CloudsUi cloudsUi{*core};
 
 public:
-    PropertiesUi(Core &core);
+    PropertiesUi(
+        Core &core,
+        bool *propertiesOpen
+    );
     void build();
 };

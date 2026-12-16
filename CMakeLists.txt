@@ -36,7 +36,7 @@ add_executable(program
     src/ui/screens/main_menu/main_menu_ui.cpp
     src/ui/screens/export/export_ui.cpp
     src/ui/screens/editor/editor_ui.cpp
-    src/ui/screens/editor/camera_settings/camera_settings.cpp
+    src/ui/screens/editor/preferences/preferences_ui.cpp
     src/ui/screens/editor/file_menu_bar/file_menu_bar_ui.cpp
     src/ui/screens/editor/properties/properties_ui.cpp
     src/ui/screens/editor/properties/atmosphere/atmosphere_ui.cpp
@@ -72,7 +72,7 @@ target_include_directories(program PRIVATE
     src/ui/screens/main_menu
     src/ui/screens/export
     src/ui/screens/editor
-    src/ui/screens/editor/camera_settings
+    src/ui/screens/editor/preferences
     src/ui/screens/editor/file_menu_bar
     src/ui/screens/editor/properties
     src/ui/screens/editor/properties/atmosphere

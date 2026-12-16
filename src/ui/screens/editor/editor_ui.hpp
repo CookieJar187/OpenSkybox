@@ -4,15 +4,28 @@
 
 #include "properties_ui.hpp"
 #include "file_menu_bar_ui.hpp"
-#include "camera_settings.hpp"
+#include "preferences_ui.hpp"
 
 struct EditorUi {
 private:
     Core *core;
 
-    PropertiesUi propertiesUi{*core};
-    FileMenuBarUi fileMenuBarUi{*core};
-    CameraSettingsUi cameraSettingsUi{*core};
+    bool propertiesOpen = true;
+    bool preferencesOpen = false;
+
+    FileMenuBarUi fileMenuBarUi{
+        *core,
+        &propertiesOpen,
+        &preferencesOpen
+    };
+    PropertiesUi propertiesUi{
+        *core,
+        &propertiesOpen
+    };
+    PreferencesUi preferencesUi{
+        *core,
+        &preferencesOpen
+    };
 
 public:
     EditorUi(Core &core);

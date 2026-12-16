@@ -20,19 +20,19 @@ void CloudsUi::build()
     if (ImGui::CollapsingHeader("Clouds"))
     {
         { // Clouds Enabled
-            auto value = core->config.getSky().cloudsEnabled;
+            auto value = core->config.getProperties().cloudsEnabled;
 
             if (ImGui::Checkbox(
                 "Clouds Enabled",
                 &value
             ))
-                core->config.editSky().cloudsEnabled = value;
+                core->config.editProperties().cloudsEnabled = value;
         }
 
         { // Add Cloud Layer
             if (ImGui::Button("[ + Add Layer ]"))
             {
-                core->config.editSky().cloudLayers.emplace_back();
+                core->config.editProperties().cloudLayers.emplace_back();
             }
         }
 
@@ -40,7 +40,7 @@ void CloudsUi::build()
 
         for (
             std::size_t cloudIndex = 0;
-            cloudIndex < core->config.getSky().cloudLayers.size();
+            cloudIndex < core->config.getProperties().cloudLayers.size();
             cloudIndex++
         ) {
             ImGui::PushID(cloudIndex);
@@ -50,20 +50,20 @@ void CloudsUi::build()
             }
 
             { // Layer Enabled
-                auto value = core->config.getSky().cloudLayers[cloudIndex].enabled;
+                auto value = core->config.getProperties().cloudLayers[cloudIndex].enabled;
 
                 if (ImGui::Checkbox(
                     "Layer Enabled",
                     &value
                 ))
-                    core->config.editSky().cloudLayers[cloudIndex].enabled = value;
+                    core->config.editProperties().cloudLayers[cloudIndex].enabled = value;
 
                 if (ImGui::IsItemHovered())
                     ImGui::SetTooltip("Controls if this layer is visible.");
             }
 
             { // Layer Altitude
-                auto value = core->config.getSky().cloudLayers[cloudIndex].altitude;
+                auto value = core->config.getProperties().cloudLayers[cloudIndex].altitude;
 
                 if (ImGui::DragFloat(
                     "Layer Altitude",
@@ -72,14 +72,14 @@ void CloudsUi::build()
                     -1000000.0f,
                     1000000.0f
                 ))
-                    core->config.editSky().cloudLayers[cloudIndex].altitude = value;
+                    core->config.editProperties().cloudLayers[cloudIndex].altitude = value;
 
                 if (ImGui::IsItemHovered())
                     ImGui::SetTooltip("Physical height at which the layer sits.");
             }
 
             { // Layer Scale
-                auto value = core->config.getSky().cloudLayers[cloudIndex].scale;
+                auto value = core->config.getProperties().cloudLayers[cloudIndex].scale;
 
                 if (ImGui::DragFloat(
                     "Layer Scale",
@@ -88,14 +88,14 @@ void CloudsUi::build()
                     0.001f,
                     100.0f
                 ))
-                    core->config.editSky().cloudLayers[cloudIndex].scale = value;
+                    core->config.editProperties().cloudLayers[cloudIndex].scale = value;
 
                 if (ImGui::IsItemHovered())
                     ImGui::SetTooltip("Scaling of the texture UV.");
             }
 
             { // Layer Opacity
-                auto value = core->config.getSky().cloudLayers[cloudIndex].opacity;
+                auto value = core->config.getProperties().cloudLayers[cloudIndex].opacity;
 
                 if (ImGui::DragFloat(
                     "Layer Opacity",
@@ -104,145 +104,150 @@ void CloudsUi::build()
                     0.0f,
                     1.0f
                 ))
-                    core->config.editSky().cloudLayers[cloudIndex].opacity = value;
+                    core->config.editProperties().cloudLayers[cloudIndex].opacity = value;
             }
 
-            { // Add Noise Layer
-                if (ImGui::Button("[ + Add Noise ]"))
-                {
-                    core->config.editSky().cloudLayers[cloudIndex].noise.emplace_back();
-                }
-            }
+            if (ImGui::CollapsingHeader("Noise Layers"))
+            {
 
-            // Noise Layers
-            for (
-                std::size_t noiseIndex = 0;
-                noiseIndex < core->config.getSky().cloudLayers[cloudIndex].noise.size();
-                noiseIndex++
-            ){
-                ImGui::PushID(noiseIndex);
-                ImGui::Indent();
-
-                { // Noise Type
-                    if (ImGui::BeginCombo(
-                        "Noise Type",
-                        core->config.getSky().noiseTypes[core->config.getSky().cloudLayers[cloudIndex].noise[noiseIndex].type]
-                    ))
+                { // Add Noise Layer
+                    if (ImGui::Button("[ + Add Noise ]"))
                     {
-                        for (int n = 0; n < IM_ARRAYSIZE(core->config.getSky().noiseTypes); n++)
+                        core->config.editProperties().cloudLayers[cloudIndex].noise.emplace_back();
+                    }
+                }
+
+                // Noise Layers
+                for (
+                    std::size_t noiseIndex = 0;
+                    noiseIndex < core->config.getProperties().cloudLayers[cloudIndex].noise.size();
+                    noiseIndex++
+                ){
+                    ImGui::PushID(noiseIndex);
+                    ImGui::Indent();
+
+                    { // Noise Type
+                        if (ImGui::BeginCombo(
+                            "Noise Type",
+                            core->config.getProperties().noiseTypes[core->config.getProperties().cloudLayers[cloudIndex].noise[noiseIndex].type]
+                        ))
                         {
-                            bool is_selected = (core->config.getSky().cloudLayers[cloudIndex].noise[noiseIndex].type == n);
-                            
-                            if (ImGui::Selectable(core->config.getSky().noiseTypes[n], is_selected))
+                            for (int n = 0; n < IM_ARRAYSIZE(core->config.getProperties().noiseTypes); n++)
                             {
-                                core->config.editSky().cloudLayers[cloudIndex].noise[noiseIndex].type = n;
+                                bool is_selected = (core->config.getProperties().cloudLayers[cloudIndex].noise[noiseIndex].type == n);
+                                
+                                if (ImGui::Selectable(core->config.getProperties().noiseTypes[n], is_selected))
+                                {
+                                    core->config.editProperties().cloudLayers[cloudIndex].noise[noiseIndex].type = n;
+                                }
+                                if (is_selected)
+                                {
+                                    ImGui::SetItemDefaultFocus();
+                                }
                             }
-                            if (is_selected)
-                            {
-                                ImGui::SetItemDefaultFocus();
-                            }
+
+                            ImGui::EndCombo();
+                        }
+                    }
+
+                    { // Noise Enabled
+                        auto value = core->config.getProperties().cloudLayers[cloudIndex].noise[noiseIndex].enabled;
+
+                        if (ImGui::Checkbox(
+                            "Noise Enabled",
+                            &value
+                        ))
+                            core->config.editProperties().cloudLayers[cloudIndex].noise[noiseIndex].enabled = value;
+                    }
+
+                    { // Noise Scale
+                        auto value = core->config.getProperties().cloudLayers[cloudIndex].noise[noiseIndex].scale;
+
+                        if (ImGui::DragFloat(
+                            "Noise Scale",
+                            &value,
+                            0.005f,
+                            0.0f,
+                            1.0f
+                        ))
+                            core->config.editProperties().cloudLayers[cloudIndex].noise[noiseIndex].scale = value;
+                    }
+
+                    { // Noise Intensity
+                        auto value = core->config.getProperties().cloudLayers[cloudIndex].noise[noiseIndex].opacity;
+
+                        if (ImGui::DragFloat(
+                            "Noise Intensity",
+                            &value,
+                            0.005f,
+                            0.0f,
+                            1.0f
+                        ))
+                            core->config.editProperties().cloudLayers[cloudIndex].noise[noiseIndex].opacity = value;
+                    }
+
+                    { // Noise Threshold
+                        auto upperValue = core->config.getProperties().cloudLayers[cloudIndex].noise[noiseIndex].upperThreshold;
+
+                        if (ImGui::SliderFloat(
+                            "Noise Upper Threshold",
+                            &upperValue,
+                            0.0f,
+                            1.0f
+                        ))
+                            core->config.editProperties().cloudLayers[cloudIndex].noise[noiseIndex].upperThreshold = upperValue;
+                    }
+
+                    { // Noise Lower Threshold
+                        auto value = core->config.getProperties().cloudLayers[cloudIndex].noise[noiseIndex].lowerThreshold;
+
+                        if (ImGui::SliderFloat(
+                            "Noise Lower Threshold",
+                            &value,
+                            0.0f,
+                            1.0f
+                        ))
+                            core->config.editProperties().cloudLayers[cloudIndex].noise[noiseIndex].lowerThreshold = value;
+                    }
+
+                    { // Noise Preview
+                        if (noiseIndex >= noisePreviewUis.size())
+                        {
+                            noisePreviewUis.emplace_back(*core);
                         }
 
-                        ImGui::EndCombo();
-                    }
-                }
+                        if (core->config.getProperties().dirty)
+                        {
+                            noisePreviewUis[noiseIndex].update(
+                                core->config.getProperties().cloudLayers[cloudIndex].noise[noiseIndex].scale,
+                                core->config.getProperties().cloudLayers[cloudIndex].noise[noiseIndex].opacity,
+                                core->config.getProperties().cloudLayers[cloudIndex].noise[noiseIndex].upperThreshold,
+                                core->config.getProperties().cloudLayers[cloudIndex].noise[noiseIndex].lowerThreshold,
+                                core->config.getProperties().cloudLayers[cloudIndex].noise[noiseIndex].type
+                            );
+                        }
 
-                { // Noise Enabled
-                    auto value = core->config.getSky().cloudLayers[cloudIndex].noise[noiseIndex].enabled;
-
-                    if (ImGui::Checkbox(
-                        "Noise Enabled",
-                        &value
-                    ))
-                        core->config.editSky().cloudLayers[cloudIndex].noise[noiseIndex].enabled = value;
-                }
-
-                { // Noise Scale
-                    auto value = core->config.getSky().cloudLayers[cloudIndex].noise[noiseIndex].scale;
-
-                    if (ImGui::DragFloat(
-                        "Noise Scale",
-                        &value,
-                        0.005f,
-                        0.0f,
-                        1.0f
-                    ))
-                        core->config.editSky().cloudLayers[cloudIndex].noise[noiseIndex].scale = value;
-                }
-
-                { // Noise Intensity
-                    auto value = core->config.getSky().cloudLayers[cloudIndex].noise[noiseIndex].opacity;
-
-                    if (ImGui::DragFloat(
-                        "Noise Intensity",
-                        &value,
-                        0.005f,
-                        0.0f,
-                        1.0f
-                    ))
-                        core->config.editSky().cloudLayers[cloudIndex].noise[noiseIndex].opacity = value;
-                }
-
-                { // Noise Threshold
-                    auto upperValue = core->config.getSky().cloudLayers[cloudIndex].noise[noiseIndex].upperThreshold;
-
-                    if (ImGui::SliderFloat(
-                        "Noise Upper Threshold",
-                        &upperValue,
-                        0.0f,
-                        1.0f
-                    ))
-                        core->config.editSky().cloudLayers[cloudIndex].noise[noiseIndex].upperThreshold = upperValue;
-                }
-
-                { // Noise Lower Threshold
-                    auto value = core->config.getSky().cloudLayers[cloudIndex].noise[noiseIndex].lowerThreshold;
-
-                    if (ImGui::SliderFloat(
-                        "Noise Lower Threshold",
-                        &value,
-                        0.0f,
-                        1.0f
-                    ))
-                        core->config.editSky().cloudLayers[cloudIndex].noise[noiseIndex].lowerThreshold = value;
-                }
-
-                { // Noise Preview
-                    if (noiseIndex >= noisePreviewUis.size())
-                    {
-                        noisePreviewUis.emplace_back(*core);
+                        noisePreviewUis[noiseIndex].render();
                     }
 
-                    if (core->config.getSky().dirty)
-                    {
-                        noisePreviewUis[noiseIndex].update(
-                            core->config.getSky().cloudLayers[cloudIndex].noise[noiseIndex].scale,
-                            core->config.getSky().cloudLayers[cloudIndex].noise[noiseIndex].opacity,
-                            core->config.getSky().cloudLayers[cloudIndex].noise[noiseIndex].upperThreshold,
-                            core->config.getSky().cloudLayers[cloudIndex].noise[noiseIndex].lowerThreshold,
-                            core->config.getSky().cloudLayers[cloudIndex].noise[noiseIndex].type
-                        );
+                    { // Remove Noise Layer
+                        if (ImGui::Button("[ - Remove Noise ]"))
+                        {
+                            std::cout << "layer removal requested!\n";
+                        }
                     }
 
-                    noisePreviewUis[noiseIndex].render();
+                    ImGui::Separator();
+                    ImGui::Unindent();
+                    ImGui::PopID();
                 }
 
-                { // Remove Noise Layer
-                    if (ImGui::Button("[ - Remove Noise ]"))
-                    {
-                        std::cout << "layer removal requested!\n";
-                    }
-                }
-
-                ImGui::Separator();
-                ImGui::Unindent();
-                ImGui::PopID();
             }
 
             { // Remove Cloud Layer
                 if (ImGui::Button("[ - Remove Layer ]"))
                 {
-                    //core->config.editSky().cloudLayers.emplace_back();
+                    //core->config.editProperties().cloudLayers.emplace_back();
                     std::cout << "layer removal requested!\n";
                 }
             }

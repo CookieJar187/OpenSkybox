@@ -7,6 +7,10 @@ EditorUi::EditorUi(
 void EditorUi::build()
 {
     fileMenuBarUi.build();
-    propertiesUi.build();
-    cameraSettingsUi.build();
+
+    if (propertiesOpen)
+        propertiesUi.build();
+
+    if (preferencesOpen)
+        preferencesUi.build();
 }

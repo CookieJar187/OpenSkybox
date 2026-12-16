@@ -10,7 +10,7 @@ friend class ConfigApplier;
 
 private:
     // ---- SKY PROPERTIES ---- //
-    struct Sky
+    struct Properties
     {
         // Dirty flag
         bool dirty = true;
@@ -110,7 +110,7 @@ private:
     } sky;
 
     // ---- CAMERA PROPERTIES ---- //
-    struct Editor
+    struct Preferences
     {
         // dirty flag
         bool dirty = true;
@@ -122,9 +122,9 @@ private:
     } editor;
 
 public:
-    const Sky &getSky() const;
-    const Editor &getEditor() const;
+    const Properties &getProperties() const;
+    const Preferences &getPreferences() const;
 
-    Sky &editSky();
-    Editor &editEditor();
+    Properties &editProperties();
+    Preferences &editPreferences();
 };

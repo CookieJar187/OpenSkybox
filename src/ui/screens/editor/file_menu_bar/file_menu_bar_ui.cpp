@@ -5,11 +5,14 @@
 #include <imgui_impl_opengl3.h>
 
 FileMenuBarUi::FileMenuBarUi(
-    Core &core
-) : core(&core)
-{
-
-}
+    Core &core,
+    bool *propertiesOpen,
+    bool *preferencesOpen
+) :
+    core(&core),
+    propertiesOpen(propertiesOpen),
+    preferencesOpen(preferencesOpen)
+{}
 
 void FileMenuBarUi::build()
 {
@@ -33,6 +36,25 @@ void FileMenuBarUi::build()
             ImGui::Separator();
             if (ImGui::MenuItem("Exit", "Alt+F4")) {
                 core->state.setState(StateType::Exit);
+            }
+            ImGui::EndMenu();
+        }
+
+        if (ImGui::BeginMenu("View")) {
+
+            if (ImGui::MenuItem("Properties", "Ctrl+Shift+P"))
+            {
+                if (*propertiesOpen)
+                    *propertiesOpen = false;
+                else
+                    *propertiesOpen = true;
+            }
+            if (ImGui::MenuItem("Preferences", "Ctrl+Shift+L"))
+            {
+                if (*preferencesOpen)
+                    *preferencesOpen = false;
+                else
+                    *preferencesOpen = true;
             }
             ImGui::EndMenu();
         }

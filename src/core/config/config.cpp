@@ -1,20 +1,20 @@
 #include "config.hpp"
 
-const Config::Sky &Config::getSky() const
+const Config::Properties &Config::getProperties() const
 {
     return sky;
 }
-const Config::Editor &Config::getEditor() const
+const Config::Preferences &Config::getPreferences() const
 {
     return editor;
 }
 
-Config::Sky &Config::editSky()
+Config::Properties &Config::editProperties()
 {
     sky.dirty = true;
     return sky;
 }
-Config::Editor &Config::editEditor()
+Config::Preferences &Config::editPreferences()
 {
     editor.dirty = true;
     return editor;

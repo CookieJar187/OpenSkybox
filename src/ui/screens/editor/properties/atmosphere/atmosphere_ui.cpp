@@ -13,16 +13,16 @@ void AtmosphereUi::build()
     {
         if (ImGui::BeginCombo(
             "Atmosphere Type",
-            core->config.getSky().atmosphereTypes[core->config.getSky().currentAtmosphereType]
+            core->config.getProperties().atmosphereTypes[core->config.getProperties().currentAtmosphereType]
         ))
         {
-            for (int n = 0; n < IM_ARRAYSIZE(core->config.getSky().atmosphereTypes); n++)
+            for (int n = 0; n < IM_ARRAYSIZE(core->config.getProperties().atmosphereTypes); n++)
             {
-                bool is_selected = (core->config.getSky().currentAtmosphereType == n);
+                bool is_selected = (core->config.getProperties().currentAtmosphereType == n);
                 
-                if (ImGui::Selectable(core->config.getSky().atmosphereTypes[n], is_selected))
+                if (ImGui::Selectable(core->config.getProperties().atmosphereTypes[n], is_selected))
                 {
-                    core->config.editSky().currentAtmosphereType = n;
+                    core->config.editProperties().currentAtmosphereType = n;
                 }
                 if (is_selected)
                 {
@@ -33,18 +33,18 @@ void AtmosphereUi::build()
             ImGui::EndCombo();
         }
 
-        switch (core->config.getSky().currentAtmosphereType)
+        switch (core->config.getProperties().currentAtmosphereType)
         {
             case 0: // Solid Color
 
                 { // Color
-                    auto value = core->config.getSky().solid.color;
+                    auto value = core->config.getProperties().solid.color;
 
                     if (ImGui::ColorEdit3(
                         "Color",
                         value.data()
                     ))
-                        core->config.editSky().solid.color = value;
+                        core->config.editProperties().solid.color = value;
                 }
 
                 break;
@@ -52,49 +52,49 @@ void AtmosphereUi::build()
             case 1: // Two-Color Gradient
 
                 { // Zenith
-                    auto value = core->config.getSky().twoColor.zenith;
+                    auto value = core->config.getProperties().twoColor.zenith;
 
                     if (ImGui::ColorEdit3(
                         "Zenith",
                         value.data()
                     ))
-                        core->config.editSky().twoColor.zenith = value;
+                        core->config.editProperties().twoColor.zenith = value;
                 }
 
                 { // Nadir
-                    auto value = core->config.getSky().twoColor.nadir;
+                    auto value = core->config.getProperties().twoColor.nadir;
 
                     if (ImGui::ColorEdit3(
                         "Nadir",
                         value.data()
                     ))
-                        core->config.editSky().twoColor.nadir = value;
+                        core->config.editProperties().twoColor.nadir = value;
                 }
 
                 { // Transition Position
-                    auto value = core->config.getSky().twoColor.transition.position;
+                    auto value = core->config.getProperties().twoColor.transition.position;
 
                     if (ImGui::DragFloat(
                         "Transition Position",
                         &value,
                         0.005f,
-                        core->config.getSky().gradientTransition.minPosition,
-                        core->config.getSky().gradientTransition.maxPosition
+                        core->config.getProperties().gradientTransition.minPosition,
+                        core->config.getProperties().gradientTransition.maxPosition
                     ))
-                        core->config.editSky().twoColor.transition.position = value;
+                        core->config.editProperties().twoColor.transition.position = value;
                 }
 
                 { // Transition Width
-                    auto value = core->config.getSky().twoColor.transition.width;
+                    auto value = core->config.getProperties().twoColor.transition.width;
 
                     if (ImGui::DragFloat(
                         "Transition Width",
                         &value,
                         0.005f,
-                        core->config.getSky().gradientTransition.minWidth,
-                        core->config.getSky().gradientTransition.maxWidth
+                        core->config.getProperties().gradientTransition.minWidth,
+                        core->config.getProperties().gradientTransition.maxWidth
                     ))
-                        core->config.editSky().twoColor.transition.width = value;
+                        core->config.editProperties().twoColor.transition.width = value;
                 }
 
                 break;
@@ -102,85 +102,85 @@ void AtmosphereUi::build()
             case 2: // Three-Color Gradient
 
                 { // Zenith
-                    auto value = core->config.getSky().threeColor.zenith;
+                    auto value = core->config.getProperties().threeColor.zenith;
 
                     if (ImGui::ColorEdit3(
                         "Zenith",
                         value.data()
                     ))
-                        core->config.editSky().threeColor.zenith = value;
+                        core->config.editProperties().threeColor.zenith = value;
                 }
 
                 { // Horizon
-                    auto value = core->config.getSky().threeColor.horizon;
+                    auto value = core->config.getProperties().threeColor.horizon;
 
                     if (ImGui::ColorEdit3(
                         "Horizon",
                         value.data()
                     ))
-                        core->config.editSky().threeColor.horizon = value;
+                        core->config.editProperties().threeColor.horizon = value;
                 }
 
                 { // Nadir
-                    auto value = core->config.getSky().threeColor.nadir;
+                    auto value = core->config.getProperties().threeColor.nadir;
 
                     if (ImGui::ColorEdit3(
                         "Nadir",
                         value.data()
                     ))
-                        core->config.editSky().threeColor.nadir = value;
+                        core->config.editProperties().threeColor.nadir = value;
                 }
 
                 { // Upper Transition Position
-                    auto value = core->config.getSky().threeColor.upperTransition.position;
+                    auto value = core->config.getProperties().threeColor.upperTransition.position;
 
                     if (ImGui::DragFloat(
                         "Upper Transition Position",
                         &value,
                         0.005f,
-                        core->config.getSky().gradientTransition.minPosition,
-                        core->config.getSky().gradientTransition.maxPosition
+                        core->config.getProperties().gradientTransition.minPosition,
+                        core->config.getProperties().gradientTransition.maxPosition
                     ))
-                        core->config.editSky().threeColor.upperTransition.position = value;
+                        core->config.editProperties().threeColor.upperTransition.position = value;
                 }
 
                 { // Upper Transition Width
-                    auto value = core->config.getSky().threeColor.upperTransition.width;
+                    auto value = core->config.getProperties().threeColor.upperTransition.width;
 
                     if (ImGui::DragFloat(
                         "Upper Transition Width",
                         &value,
                         0.005f,
-                        core->config.getSky().gradientTransition.minWidth,
-                        core->config.getSky().gradientTransition.maxWidth
+                        core->config.getProperties().gradientTransition.minWidth,
+                        core->config.getProperties().gradientTransition.maxWidth
                     ))
-                        core->config.editSky().threeColor.upperTransition.width = value;
+                        core->config.editProperties().threeColor.upperTransition.width = value;
                 }
 
                 { // Lower Transition Position
-                    auto value = core->config.getSky().threeColor.lowerTransition.position;
+                    auto value = core->config.getProperties().threeColor.lowerTransition.position;
 
                     if (ImGui::DragFloat(
                         "Lower Transition Position",
                         &value,
                         0.005f,
-                        core->config.getSky().gradientTransition.minPosition,
-                        core->config.getSky().gradientTransition.maxPosition
+                        core->config.getProperties().gradientTransition.minPosition,
+                        core->config.getProperties().gradientTransition.maxPosition
                     ))
-                        core->config.editSky().threeColor.lowerTransition.position = value;
+                        core->config.editProperties().threeColor.lowerTransition.position = value;
                 }
 
                 { // Lower Transition Width
-                    auto value = core->config.getSky().threeColor.lowerTransition.width;
+                    auto value = core->config.getProperties().threeColor.lowerTransition.width;
 
                     if (ImGui::DragFloat(
                         "Lower Transition Width",
                         &value,
                         0.005f,
-                        core->config.getSky().gradientTransition.minWidth,
-                        core->config.getSky().gradientTransition.maxWidth
+                        core->config.getProperties().gradientTransition.minWidth,
+                        core->config.getProperties().gradientTransition.maxWidth
                     ))
-                        core->config.editSky().threeColor.lowerTransition.width = value;
+                        core->config.editProperties().threeColor.lowerTransition.width = value;
                 }
 
                 break;

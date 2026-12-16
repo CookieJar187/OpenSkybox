@@ -13,27 +13,27 @@ void SunUi::build()
     if (ImGui::CollapsingHeader("Sun"))
     {
         { // Sun Enabled
-            auto value = core->config.getSky().sunEnabled;
+            auto value = core->config.getProperties().sunEnabled;
 
             if (ImGui::Checkbox(
                 "Sun Enabled",
                 &value
             ))
-                core->config.editSky().sunEnabled = value;
+                core->config.editProperties().sunEnabled = value;
         }
 
         { // Sun Color
-            auto value = core->config.getSky().sunColor;
+            auto value = core->config.getProperties().sunColor;
 
             if (ImGui::ColorEdit3(
                 "Sun Color",
                 value.data()
             ))
-                core->config.editSky().sunColor = value;
+                core->config.editProperties().sunColor = value;
         }
 
         { // Sun Azimuth
-            auto value = core->config.getSky().sunAzimuth;
+            auto value = core->config.getProperties().sunAzimuth;
 
             if (ImGui::SliderAngle(
                 "Sun Azimuth",
@@ -41,11 +41,11 @@ void SunUi::build()
                 -180.0f,
                 180.0f
             ))
-                core->config.editSky().sunAzimuth = value;
+                core->config.editProperties().sunAzimuth = value;
         }
 
         { // Sun Elevation
-            auto value = core->config.getSky().sunElevation;
+            auto value = core->config.getProperties().sunElevation;
 
             if (ImGui::SliderAngle(
                 "Sun Elevation",
@@ -53,11 +53,11 @@ void SunUi::build()
                 -90.0f,
                 90.0f
             ))
-                core->config.editSky().sunElevation = value;
+                core->config.editProperties().sunElevation = value;
         }
 
         { // Sun Intensity
-            auto value = core->config.getSky().sunIntensity;
+            auto value = core->config.getProperties().sunIntensity;
 
             if (ImGui::DragFloat(
                 "Sun Intensity",
@@ -66,11 +66,11 @@ void SunUi::build()
                 0.0f,
                 10.0f
             ))
-                core->config.editSky().sunIntensity = value;
+                core->config.editProperties().sunIntensity = value;
         }
 
         { // Sun Glare
-            auto value = core->config.getSky().sunGlare;
+            auto value = core->config.getProperties().sunGlare;
 
             if (ImGui::DragFloat(
                 "Sun Glare",
@@ -79,11 +79,11 @@ void SunUi::build()
                 0.0f,
                 10.0f
             ))
-                core->config.editSky().sunGlare = value;
+                core->config.editProperties().sunGlare = value;
         }
 
         { // Sun Size
-            auto value = core->config.getSky().sunSize;
+            auto value = core->config.getProperties().sunSize;
 
             if (ImGui::DragFloat(
                 "Sun Size",
@@ -92,7 +92,7 @@ void SunUi::build()
                 0.0f,
                 100.0f
             ))
-                core->config.editSky().sunSize = value;
+                core->config.editProperties().sunSize = value;
 
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip("Angular radius in degrees.");
