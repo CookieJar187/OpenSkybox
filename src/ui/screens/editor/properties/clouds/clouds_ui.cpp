@@ -53,7 +53,7 @@ void CloudsUi::build()
                 auto value = core->config.getProperties().cloudLayers[cloudIndex].enabled;
 
                 if (ImGui::Checkbox(
-                    "Layer Enabled",
+                    "Enabled",
                     &value
                 ))
                     core->config.editProperties().cloudLayers[cloudIndex].enabled = value;
@@ -62,11 +62,24 @@ void CloudsUi::build()
                     ImGui::SetTooltip("Controls if this layer is visible.");
             }
 
+            { // Layer Color
+                auto value = core->config.getProperties().cloudLayers[cloudIndex].color;
+
+                if (ImGui::ColorEdit3(
+                        "Color",
+                        value.data()
+                    ))
+                        core->config.editProperties().cloudLayers[cloudIndex].color = value;
+
+                if (ImGui::IsItemHovered())
+                    ImGui::SetTooltip("Cloud layer color.");
+            }
+
             { // Layer Altitude
                 auto value = core->config.getProperties().cloudLayers[cloudIndex].altitude;
 
                 if (ImGui::DragFloat(
-                    "Layer Altitude",
+                    "Altitude",
                     &value,
                     5.0f,
                     -1000000.0f,
@@ -82,7 +95,7 @@ void CloudsUi::build()
                 auto value = core->config.getProperties().cloudLayers[cloudIndex].scale;
 
                 if (ImGui::DragFloat(
-                    "Layer Scale",
+                    "Scale",
                     &value,
                     0.01f,
                     0.001f,
@@ -98,7 +111,7 @@ void CloudsUi::build()
                 auto value = core->config.getProperties().cloudLayers[cloudIndex].opacity;
 
                 if (ImGui::DragFloat(
-                    "Layer Opacity",
+                    "Opacity",
                     &value,
                     0.005f,
                     0.0f,
@@ -128,7 +141,7 @@ void CloudsUi::build()
 
                     { // Noise Type
                         if (ImGui::BeginCombo(
-                            "Noise Type",
+                            "Type",
                             core->config.getProperties().noiseTypes[core->config.getProperties().cloudLayers[cloudIndex].noise[noiseIndex].type]
                         ))
                         {
@@ -154,7 +167,7 @@ void CloudsUi::build()
                         auto value = core->config.getProperties().cloudLayers[cloudIndex].noise[noiseIndex].enabled;
 
                         if (ImGui::Checkbox(
-                            "Noise Enabled",
+                            "Enabled",
                             &value
                         ))
                             core->config.editProperties().cloudLayers[cloudIndex].noise[noiseIndex].enabled = value;
@@ -177,7 +190,7 @@ void CloudsUi::build()
                         auto value = core->config.getProperties().cloudLayers[cloudIndex].noise[noiseIndex].opacity;
 
                         if (ImGui::DragFloat(
-                            "Noise Intensity",
+                            "Opacity",
                             &value,
                             0.005f,
                             0.0f,
@@ -190,7 +203,7 @@ void CloudsUi::build()
                         auto upperValue = core->config.getProperties().cloudLayers[cloudIndex].noise[noiseIndex].upperThreshold;
 
                         if (ImGui::SliderFloat(
-                            "Noise Upper Threshold",
+                            "Upper Threshold",
                             &upperValue,
                             0.0f,
                             1.0f
@@ -202,7 +215,7 @@ void CloudsUi::build()
                         auto value = core->config.getProperties().cloudLayers[cloudIndex].noise[noiseIndex].lowerThreshold;
 
                         if (ImGui::SliderFloat(
-                            "Noise Lower Threshold",
+                            "Lower Threshold",
                             &value,
                             0.0f,
                             1.0f

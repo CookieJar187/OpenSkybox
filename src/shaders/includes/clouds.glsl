@@ -38,7 +38,7 @@ vec3 getClouds(const vec3 skyColor, const vec3 direction)
 
             float alpha = clamp(totalNoise * cloud.opacity, 0.0, 1.0);
         
-            vec3 cloudColor = vec3(1.0);
+            vec3 cloudColor = cloud.color;
             color = mix(color, cloudColor, alpha);
         }
     }

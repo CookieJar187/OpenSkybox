@@ -145,6 +145,11 @@ void ConfigApplier::applySky()
                 continue;
 
             // Cloud properties
+            glUniform3fv(
+                glGetUniformLocation(shaderProgram, ("uCloudLayers[" + std::to_string(cloudCount) + "].color").c_str()),
+                1,
+                cloud.color.data()
+            );
             glUniform1f(
                 glGetUniformLocation(shaderProgram, ("uCloudLayers[" + std::to_string(cloudCount) + "].altitude").c_str()),
                 cloud.altitude

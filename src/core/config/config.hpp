@@ -97,6 +97,7 @@ private:
         struct Cloud
         {
             std::vector<Noise> noise = { Noise() };
+            std::array<float, 3> color = {0.95f, 0.95f, 0.9f};
             float altitude = 1000.0f;
             float scale = 1.0f;
             float opacity = 1.0f;
